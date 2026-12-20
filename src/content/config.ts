@@ -26,6 +26,7 @@ const publications = defineCollection({
     title: z.string(),
     abstract: z.string(),
     publisher: z.string(),
+    pubDate: z.string().date(),
     link: z.string().url().optional(),
     comingSoon: z.boolean().optional(),
   }),

@@ -1,0 +1,7 @@
+{
+  "title": "Quantitative Mean-Field Limits for the Training of Maximal-Update Neural Networks via Explicit Couplings",
+  "publisher": "SSRN",
+  "pubDate": "2026-10-02",
+  "abstract": "In this article, we provide a fully rigorous analysis of finite-time training in wide neural networks under the maximal-update parametrization. For dense architectures described by a fixed finite directed acyclic graph, possibly with unequal hidden widths, and for a broad class of coordinate-wise, history-dependent optimizers including regularization, we construct an edge-local mean-field description of the complete forward and backward dynamics. Our main result constructs, on a common probability space, an explicit, non-asymptotic coupling between the finite-width training dynamics and a neuron-wise decoupled system. When the width ratios approach strictly positive limits, the coupling gives simultaneous path-wise control of all forward and backward activations seen by the optimizer over every fixed training horizon. Outside an event of stretched-exponentially small probability, their absolute errors in Euclidean or spectral norm are at most polylogarithmic in the minimal hidden width and therefore vanish after normalization by their natural square-root-width scale.",
+  "link": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7548300"
+}

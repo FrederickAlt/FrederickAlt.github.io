@@ -4,7 +4,8 @@ import { getCollection, getEntry } from 'astro:content';
 import Tag from '../components/Tag.astro';
 import { siteConfig } from '../../site.config';
 
-const publications = await getCollection('publications');
+const publications = (await getCollection('publications'))
+  .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
 const researchFocus = await getEntry('research-focus', 'research-focus');
 
 if (!researchFocus) {
@@ -56,7 +57,7 @@ const { Content: ResearchFocusContent } = await researchFocus.render();
               <div class="flex-grow">
                 <div class="flex items-center gap-3 mb-3">
                   <span class="px-3 py-1 bg-accent-500/20 text-accent-400 rounded-full text-xs font-bold tracking-wider uppercase border border-accent-500/30">
-                    {pub.data.publisher}
+                    {pub.data.publisher} <time datetime={pub.data.pubDate}>{pub.data.pubDate.slice(0, 4)}</time>
                   </span>
                 </div>
 
@@ -64,7 +65,7 @@ const { Content: ResearchFocusContent } = await researchFocus.render();
                   {pub.data.title}
                 </h3>
 
-                <p class="text-slate-300 leading-relaxed mb-4">
+                <p class="text-slate-300 leading-relaxed mb-4 whitespace-pre-line">
                   {pub.data.abstract}
                 </p>
 
