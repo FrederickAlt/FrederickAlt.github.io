@@ -25,6 +25,7 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     abstract: z.string(),
+    summary: z.string(),
     publisher: z.string(),
     pubDate: z.string().date(),
     link: z.string().url().optional(),

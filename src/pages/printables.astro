@@ -13,29 +13,29 @@ const printables = await fetchAllPrintables(siteConfig.printables.urls);
   description={siteConfig.pages.printables.description}
   keywords={siteConfig.pages.printables.keywords}
 >
-  <div class="space-y-12">
+  <div class="space-y-8">
     <!-- Header Section -->
     <section class="text-center py-8">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-title mb-4 leading-tight tracking-tight">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-paper-ink mb-4 leading-tight tracking-tight">
         Printables Collection
       </h1>
-      <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-lg text-paper-muted max-w-2xl mx-auto leading-relaxed">
         A curated collection of interesting 3D printable models and designs.
       </p>
     </section>
 
-    <hr class="border-slate-600">
+    <hr class="border-paper-rule">
 
     <!-- Printables Grid -->
     <section>
       {printables.length === 0 ? (
         <div class="text-center py-16">
-          <p class="text-slate-400 text-lg">
-            No printables added yet. Add URLs to <code class="bg-surface px-2 py-1 rounded text-primary-400">src/config/site.config.ts</code>
+          <p class="text-paper-muted text-lg">
+            No printables added yet. Add URLs to <code class="bg-paper-surface px-2 py-1 rounded text-paper-link">src/config/site.config.ts</code>
           </p>
         </div>
       ) : (
-        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {printables.map(printable => (
             <PrintableCard printable={printable} />
           ))}

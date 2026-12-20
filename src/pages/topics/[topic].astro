@@ -28,34 +28,34 @@ const topicInfo = siteConfig.topics.find(t => t.name === topic);
 const description = topicInfo?.description || `Blog posts about ${topic}`;
 ---
 
-<BaseLayout title={`${topic} - Topics`} description={description}>
+<BaseLayout title={`${topic} - Blog`} description={description}>
   <div class="max-w-6xl mx-auto">
-    <div class="mb-16 text-center">
-      <a href="/topics" class="text-title hover:text-primary-400 font-semibold inline-flex items-center mb-8 transition-colors duration-200">
+    <div class="mb-10 text-center">
+      <a href="/topics" class="text-paper-ink hover:text-paper-link font-semibold inline-flex items-center mb-8 transition-colors duration-200">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
-        Back to Topics
+        Back to Blog
       </a>
 
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-title mb-4 tracking-tight">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-paper-ink mb-4 tracking-tight">
         {topic}
       </h1>
-      <p class="text-xl text-slate-300">
+      <p class="text-xl text-paper-muted">
         {posts.length} {posts.length === 1 ? 'post' : 'posts'} in this topic
       </p>
     </div>
 
     {posts.length > 0 ? (
-      <div class="space-y-8">
+      <div class="space-y-5">
         {posts.map(post => (
-          <article class="bg-surface rounded-lg shadow-soft border border-slate-600 p-8 hover:border-primary-500 transition-colors duration-200">
+          <article class="bg-paper-surface rounded-lg border border-paper-rule p-5 sm:p-6 hover:border-paper-link transition-colors duration-200">
             <a href={`/blog/${post.slug}`} class="group block">
               <div class="flex items-start justify-between mb-4">
-                <h2 class="text-2xl sm:text-3xl font-bold text-title group-hover:text-primary-400 transition-colors duration-200 flex-grow pr-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-paper-ink group-hover:text-paper-link transition-colors duration-200 flex-grow pr-6">
                   {post.data.title}
                 </h2>
-                <time datetime={post.data.pubDate.toISOString()} class="text-slate-400 text-sm font-medium whitespace-nowrap flex-shrink-0">
+                <time datetime={post.data.pubDate.toISOString()} class="text-paper-muted text-sm font-medium whitespace-nowrap flex-shrink-0">
                   {post.data.pubDate.toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'short',
@@ -64,13 +64,13 @@ const description = topicInfo?.description || `Blog posts about ${topic}`;
                 </time>
               </div>
 
-              <hr class="border-slate-600 mb-4" />
+              <hr class="border-paper-rule mb-4" />
 
               <div class="flex items-start justify-between gap-6">
-                <p class="text-lg text-slate-300 leading-relaxed flex-grow">
+                <p class="text-lg text-paper-muted leading-relaxed flex-grow">
                   {post.data.description}
                 </p>
-                <span class="text-title group-hover:text-primary-400 font-semibold inline-flex items-center whitespace-nowrap flex-shrink-0 group-hover:translate-x-1 transition-all duration-200">
+                <span class="text-paper-ink group-hover:text-paper-link font-semibold inline-flex items-center whitespace-nowrap flex-shrink-0 group-hover:translate-x-1 transition-all duration-200">
                   Read more
                   <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -82,8 +82,8 @@ const description = topicInfo?.description || `Blog posts about ${topic}`;
         ))}
       </div>
     ) : (
-      <div class="text-center py-16 bg-surface rounded-lg border border-slate-600">
-        <p class="text-slate-300 text-lg">
+      <div class="text-center py-16 bg-paper-surface rounded-lg border border-paper-rule">
+        <p class="text-paper-muted text-lg">
           No posts found in this topic yet.
         </p>
       </div>

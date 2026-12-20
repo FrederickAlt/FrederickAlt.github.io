@@ -52,15 +52,15 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   <article class="max-w-4xl mx-auto">
     <header class="mb-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-title mb-6 leading-tight tracking-tight pb-4 border-b-2 border-slate-600">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-paper-ink mb-6 leading-tight tracking-tight pb-4 border-b-2 border-paper-rule">
         {frontmatter.title}
       </h1>
 
-      <p class="text-xl text-slate-300 mb-6 leading-relaxed">
+      <p class="text-xl text-paper-muted mb-6 leading-relaxed">
         {frontmatter.description}
       </p>
 
-      <time datetime={frontmatter.pubDate.toISOString()} class="text-slate-400 font-medium">
+      <time datetime={frontmatter.pubDate.toISOString()} class="text-paper-muted font-medium">
         {frontmatter.pubDate.toLocaleDateString('en-US', {
           year: 'numeric',
           month: 'long',
@@ -69,7 +69,7 @@ const jsonLd = {
       </time>
     </header>
 
-    <div class="prose prose-lg max-w-none bg-surface rounded-lg p-10 shadow-soft border border-slate-600">
+    <div class="prose prose-lg max-w-none bg-paper-surface rounded-lg p-5 sm:p-6 border border-paper-rule">
       <slot />
     </div>
   </article>
@@ -77,23 +77,23 @@ const jsonLd = {
 
 <style is:global>
   .prose {
-    @apply text-slate-300;
+    @apply text-paper-ink;
   }
 
   .prose h1 {
-    @apply text-4xl font-bold text-title mt-8 mb-4 pb-3 border-b-2 border-slate-600;
+    @apply text-4xl font-bold text-paper-ink mt-8 mb-4 pb-3 border-b-2 border-paper-rule;
   }
 
   .prose h2 {
-    @apply text-3xl font-bold text-title mt-12 mb-4 pb-3 border-b-2 border-slate-600;
+    @apply text-3xl font-bold text-paper-ink mt-12 mb-4 pb-3 border-b-2 border-paper-rule;
   }
 
   .prose h3 {
-    @apply text-2xl font-bold text-title mt-8 mb-3;
+    @apply text-2xl font-bold text-paper-ink mt-8 mb-3;
   }
 
   .prose h4 {
-    @apply text-xl font-bold text-title mt-6 mb-2;
+    @apply text-xl font-bold text-paper-ink mt-6 mb-2;
   }
 
   /* Remove top margin from first child to prevent double spacing */
@@ -106,7 +106,7 @@ const jsonLd = {
   }
 
   .prose a {
-    @apply text-primary-400 hover:text-primary-300 underline decoration-2 underline-offset-2 transition-colors;
+    @apply text-paper-link hover:text-paper-ink underline decoration-2 underline-offset-2 transition-colors;
   }
 
   .prose ul, .prose ol {
@@ -127,7 +127,7 @@ const jsonLd = {
 
   /* Inline code (single backticks) */
   .prose :not(pre) > code {
-    @apply bg-background text-slate-200 px-2 rounded text-sm font-mono border border-slate-700;
+    @apply bg-paper text-paper-ink px-2 rounded text-sm font-mono border border-paper-rule;
     padding-top: 0.1875rem;
     padding-bottom: 0.1875rem;
     white-space: nowrap;
@@ -135,24 +135,24 @@ const jsonLd = {
 
   /* Code inside links */
   .prose a code {
-    @apply text-primary-400;
+    @apply text-paper-link;
   }
 
   .prose a:hover code {
-    @apply text-primary-300;
+    @apply text-paper-ink;
   }
 
   /* Code blocks (triple backticks) */
   .prose pre {
-    @apply bg-slate-950 text-slate-100 p-6 rounded-lg overflow-x-auto mb-6 shadow-inner border border-slate-700;
+    @apply bg-paper text-paper-ink p-6 rounded-lg overflow-x-auto mb-6 border border-paper-rule;
   }
 
   .prose pre code {
-    @apply bg-transparent text-slate-100 p-0 border-0;
+    @apply bg-transparent text-paper-ink p-0 border-0;
   }
 
   .prose blockquote {
-    @apply border-l-4 border-primary-500 pl-6 italic text-slate-300 my-6 py-2;
+    @apply border-l-4 border-paper-link pl-6 italic text-paper-muted my-6 py-2;
   }
 
   .prose img {
@@ -168,7 +168,7 @@ const jsonLd = {
   }
 
   .prose figcaption {
-    @apply mt-2 text-sm text-slate-400 text-center;
+    @apply mt-2 text-sm text-paper-muted text-center;
   }
 
   /* Center images wrapped in divs */
@@ -177,18 +177,18 @@ const jsonLd = {
   }
 
   .prose hr {
-    @apply my-12 border-slate-600;
+    @apply my-12 border-paper-rule;
   }
 
   .prose table {
-    @apply w-full mb-6 border border-slate-600 rounded-lg overflow-hidden;
+    @apply w-full mb-6 border border-paper-rule rounded-lg overflow-hidden;
   }
 
   .prose th {
-    @apply bg-background-light p-3 text-left font-bold text-slate-100;
+    @apply bg-paper p-3 text-left font-bold text-paper-ink;
   }
 
   .prose td {
-    @apply p-3 border-t border-slate-600 text-slate-300;
+    @apply p-3 border-t border-paper-rule text-paper-muted;
   }
 </style>

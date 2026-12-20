@@ -52,7 +52,7 @@ export const remarkSpoiler: Plugin<[], Root> = () => {
           data: {
             hName: 'summary',
             hProperties: {
-              className: 'cursor-pointer text-cyan-500 hover:text-cyan-400',
+              className: 'cursor-pointer text-paper-link hover:text-paper-ink',
             },
           },
           children: [{ type: 'text', value: title }],

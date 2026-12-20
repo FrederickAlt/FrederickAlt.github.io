@@ -10,7 +10,9 @@ import { remarkSpoiler } from './src/utils/remarkSpoiler';
 // https://astro.build/config
 export default defineConfig({
   integrations: [mdx(), tailwind(), sitemap()],
+  devToolbar: { enabled: false }, // Keep the sticky contact links clear in the local preview.
   markdown: {
+    shikiConfig: { theme: 'github-light' },
     remarkPlugins: [remarkMath, remarkDirective, remarkSpoiler],
     rehypePlugins: [rehypeKatex],
   },

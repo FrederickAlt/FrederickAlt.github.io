@@ -2,8 +2,8 @@
 // Pagefind search component
 ---
 
-<div class="min-w-[400px]">
-  <div class="relative w-64">
+<div class="xl:min-w-[400px]">
+  <div class="relative w-64 max-w-full">
     <div id="search"></div>
   </div>
 </div>
@@ -80,13 +80,13 @@
 </script>
 
 <style is:global>
-  /* Pagefind custom styling - Dark theme */
+  /* Match the shared paper palette. */
   #search {
     --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: #22d3ee;
-    --pagefind-ui-text: #e2e8f0;
-    --pagefind-ui-background: #2d3235;
-    --pagefind-ui-border: #475569;
+    --pagefind-ui-primary: theme('colors.paper.link');
+    --pagefind-ui-text: theme('colors.paper.ink');
+    --pagefind-ui-background: theme('colors.paper.surface');
+    --pagefind-ui-border: theme('colors.paper.rule');
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 0.5rem;
     --pagefind-ui-font: system-ui, -apple-system, sans-serif;
@@ -96,13 +96,17 @@
     border-radius: 0.5rem;
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
-    background: #383d41;
-    color: #e2e8f0;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    background: theme('colors.paper.DEFAULT');
+    color: var(--pagefind-ui-text);
+  }
+
+  #search .pagefind-ui__search-input::placeholder {
+    color: theme('colors.paper.muted');
+    opacity: 1;
   }
 
   .pagefind-ui__search-input:focus {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid var(--pagefind-ui-primary);
     outline-offset: 2px;
   }
 
@@ -113,11 +117,11 @@
     max-width: calc(100vw - 1rem) !important;
     margin: 0 !important;
     overflow-y: auto !important;
-    background: #2d3235 !important;
-    border: 1px solid #475569 !important;
+    background: var(--pagefind-ui-background) !important;
+    border: 1px solid var(--pagefind-ui-border) !important;
     border-radius: 0.5rem !important;
     padding: 1rem !important;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+    box-shadow: theme('boxShadow.soft-lg') !important;
     z-index: 40 !important;
   }
 
@@ -125,7 +129,7 @@
     border-radius: 0.5rem;
     padding: 1rem !important;
     margin-bottom: 0.5rem;
-    background: #383d41;
+    background: theme('colors.paper.DEFAULT');
   }
 
   .pagefind-ui__result-inner {
@@ -138,12 +142,12 @@
   }
 
   .pagefind-ui__result:hover {
-    background: #434a4f;
+    background: theme('colors.paper.rule');
   }
 
   .pagefind-ui__result-title {
     font-weight: 600;
-    color: #0891b2;
+    color: var(--pagefind-ui-primary);
   }
 
   .pagefind-ui__result-link {
@@ -151,6 +155,6 @@
   }
 
   .pagefind-ui__result-excerpt {
-    color: #cbd5e1;
+    color: theme('colors.paper.muted');
   }
 </style>
