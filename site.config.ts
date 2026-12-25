@@ -11,6 +11,7 @@ export const siteConfig = {
     name: 'Frederick Altrock',
     author: 'Frederick Altrock',
     url: 'https://FrederickAlt.github.io',
+    previewImage: '/images/previews/default.jpg',
     description: 'Frederick Altrock - Mathematics PhD researcher at University of Münster specializing in AI and deep learning theory. Published at NeurIPS. Expertise in neural tangent kernels, training dynamics, PyTorch, probability theory, and systems programming.',
   },
 
@@ -109,12 +110,13 @@ export const siteConfig = {
       keywords: ['Frederick Altrock', 'AI researcher', 'mathematics PhD', 'University of Münster', 'Uni Münster', 'neural tangent kernels', 'NeurIPS', 'deep learning researcher', 'machine learning', 'PyTorch'],
     },
     about: {
-      title: 'About Frederick Altrock',
+      title: 'About',
       description: 'Frederick Altrock - Mathematics PhD researcher at University of Münster studying neural tangent kernels and deep learning training dynamics. Published at NeurIPS. Expertise in AI, probability theory, PyTorch, and systems engineering.',
       keywords: ['Frederick Altrock', 'mathematics PhD', 'University of Münster', 'Uni Münster', 'AI researcher', 'neural tangent kernels', 'training dynamics', 'NeurIPS researcher'],
     },
     research: {
-      title: 'Research - Frederick Altrock',
+      title: 'Research',
+      image: '/images/previews/research.jpg',
       description: 'Frederick Altrock\'s AI and mathematics research at University of Münster. Publications on neural tangent kernels, training dynamics, and deep learning theory. NeurIPS conference papers and ongoing research.',
       keywords: ['Frederick Altrock research', 'University of Münster research', 'neural tangent kernels', 'training dynamics', 'deep learning theory', 'NeurIPS publications', 'AI research'],
     },
@@ -124,7 +126,7 @@ export const siteConfig = {
       keywords: ['Frederick Altrock blog', 'AI tutorials', 'machine learning', 'mathematics', 'reverse engineering', 'embedded systems', 'Python tutorials'],
     },
     printables: {
-      title: '3D Printables - Frederick Altrock',
+      title: '3D Printables',
       description: 'Frederick Altrock\'s 3D printable designs and models for maker projects, including functional parts and engineering solutions.',
       keywords: ['Frederick Altrock', '3D printing', 'maker projects', 'printable designs', 'engineering'],
     },

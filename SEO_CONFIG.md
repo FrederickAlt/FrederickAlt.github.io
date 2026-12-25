@@ -99,7 +99,8 @@ site: {
 - Blog post images: 1200x630px (social media optimal)
 - Place in `/public/images/`
 - Reference as `/images/filename.jpg`
-- Default fallback: `/images/profile.jpg`
+- Blog previews use the frontmatter `image` first. Otherwise, a Markdown image or literal MDX `<img src="…" />` at the start of the post (optionally after a heading) is used automatically if its URL starts with `/` or `https://`. Images after opening text or video are not used automatically.
+- Default fallback: `/images/previews/default.jpg` (`siteConfig.site.previewImage`). Research sets its own `image` under `siteConfig.pages.research`.
 
 ## Current SEO Focus
 

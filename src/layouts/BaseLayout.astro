@@ -22,9 +22,9 @@ const {
   type = 'website'
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, siteConfig.site.url);
-const ogImage = image ? new URL(image, siteConfig.site.url).toString() : `${siteConfig.site.url}/images/profile.jpg`;
-const fullTitle = title === siteConfig.site.name ? title : `${title} | ${siteConfig.site.name}`;
+const ogImage = new URL(image ?? siteConfig.site.previewImage, siteConfig.site.url).toString();
 const isHome = Astro.url.pathname === '/';
+const fullTitle = isHome || title === siteConfig.site.name ? title : `${title} | ${siteConfig.site.name}`;
 const stickyFooter = isHome || ['/about', '/about/'].includes(Astro.url.pathname);
 const footerLinkClass = 'inline-flex min-h-[50px] items-center gap-1.5 whitespace-nowrap transition-colors hover:text-paper-link';
 ---

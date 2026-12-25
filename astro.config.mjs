@@ -6,6 +6,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkDirective from 'remark-directive';
 import { remarkSpoiler } from './src/utils/remarkSpoiler';
+import { remarkLeadingImage } from './src/utils/remarkLeadingImage';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +14,7 @@ export default defineConfig({
   devToolbar: { enabled: false }, // Keep the sticky contact links clear in the local preview.
   markdown: {
     shikiConfig: { theme: 'github-light' },
-    remarkPlugins: [remarkMath, remarkDirective, remarkSpoiler],
+    remarkPlugins: [remarkMath, remarkDirective, remarkSpoiler, remarkLeadingImage],
     rehypePlugins: [rehypeKatex],
   },
   site: 'https://FrederickAlt.github.io',
